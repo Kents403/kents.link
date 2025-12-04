@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KENTS Services - Rasmiy Havolalar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --asosiy-rang: #E1306C; /* Instagram pushti */
+            --ikkinchi-rang: #262626;
+            --aktsent-rang: #1DA1F2;
+            --och-rang: #f5f5f5;
+            --qora-rang: #121212;
+            --telegram-rang: #0088cc;
+            --otish: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: var(--ikkinchi-rang);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 20% 80%, rgba(225, 48, 108, 0.1) 0%, transparent 20%),
+                              radial-gradient(circle at 80% 20%, rgba(29, 161, 242, 0.1) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        /* Sarlavha uslubi */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid white;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .brand-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #E1306C, #833AB4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+
+        /* Asosiy kontent */
+        main {
+            flex: 1;
+            padding-bottom: 30px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease 0.2s both;
+        }
+
+        .intro h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--ikkinchi-rang);
+        }
+
+        .intro p {
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Havola kartalari */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .link-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--otish);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-icon {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+        }
+
+        .telegram-bg {
+            background: linear-gradient(135deg, #0088cc, #00aced);
+        }
+
+        .website-bg {
+            background: linear-gradient(135deg, #E1306C, #833AB4);
+        }
+
+        .link-content {
+            padding: 25px;
+        }
+
+        .link-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--ikkinchi-rang);
+        }
+
+        .link-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: var(--asosiy-rang);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--otish);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(225, 48, 108, 0.3);
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #c91d5d;
+            transform: scale(1.03);
+            box-shadow: 0 6px 15px rgba(225, 48, 108, 0.4);
+        }
+
+        .btn-telegram {
+            background-color: var(--telegram-rang);
+            box-shadow: 0 4px 10px rgba(0, 136, 204, 0.3);
+        }
+
+        .btn-telegram:hover {
+            background-color: #0077b3;
+            box-shadow: 0 6px 15px rgba(0, 136, 204, 0.4);
+        }
+
+        /* Ijtimoiy tarmoq tugmalari */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            transition: var(--otish);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .telegram {
+            background-color: var(--telegram-rang);
+        }
+
+        .website {
+            background: linear-gradient(to right, #E1306C, #833AB4);
+        }
+
+        /* Pastki qism */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+            animation: fadeIn 1s ease 0.8s both;
+        }
+
+        /* Animatsiyalar */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobil qurilmalar uchun */
+        @media (min-width: 768px) {
+            .links-container {
+                flex-direction: row;
+            }
+            
+            .link-card {
+                flex: 1;
+            }
+            
+            .brand-name {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .logo-container {
+                gap: 10px;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .brand-name {
+                font-size: 2rem;
+            }
+            
+            .link-icon {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h1 class="brand-name">KENTS</h1>
+            </div>
+            <p class="tagline">Premium Xizmatlar va Yechimlar</p>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h2>KENTS Services ga xush kelibsiz</h2>
+                <p>Bizning premium xizmatlarimiz va yechimlarimizni kashf eting. Quyidagi havolalarni bosib Telegram kanalimizga obuna bo'ling yoki rasmiy veb-saytimizga tashrif buyuring.</p>
+            </section>
+
+            <section class="links-container">
+                <div class="link-card">
+                    <div class="link-icon telegram-bg">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>Telegram Kanalimiz</h3>
+                        <p>Bizning Telegram kanalimizga qo'shiling - eng so'nggi yangiliklar, eksklyuziv takliflar va hamkorlik muhokamalari uchun. KENTS Services bilan bog'laning.</p>
+                        <a href="https://t.me/kents_bebka" target="_blank" class="btn btn-telegram">
+                            <i class="fab fa-telegram"></i> Telegram Kanaliga O'tish
+                        </a>
+                    </div>
+                </div>
+
+                <div class="link-card">
+                    <div class="link-icon website-bg">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>Rasmiy Veb-sayt</h3>
+                        <p>To'liq xizmatlarimiz, mahsulotlarimiz va yechimlarimizni o'rganish uchun rasmiy veb-saytimizga tashrif buyuring. Premium xizmatlar uchun bitta manzil.</p>
+                        <a href="https://kents403.github.io/KENTS-SERVIC-SHOP/" target="_blank" class="btn">
+                            <i class="fas fa-external-link-alt"></i> Veb-saytga O'tish
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="social-links">
+                <a href="https://t.me/kents_bebka" target="_blank" class="social-icon telegram" title="Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="https://kents403.github.io/KENTS-SERVIC-SHOP/" target="_blank" class="social-icon website" title="Veb-sayt">
+                    <i class="fas fa-globe"></i>
+                </a>
+                <a href="#" class="social-icon instagram" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 KENTS Services. Barcha huquqlar himoyalangan.</p>
+            <p>Ushbu sahifa Instagram bio-havolasi uchun optimallashtirilgan.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Oddiy interaktiv effektlar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tugmalarga bosilganda animatsiya qo'shish
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Bosish effekti
+                    this.style.transform = 'scale(0.98)';
+                    
+                    // 0.2 soniyadan so'ng asl holatiga qaytarish
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                    
+                    // Statistika (kelajakda kengaytirish mumkin)
+                    console.log(`Bosildi: ${this.textContent.trim()}`);
+                });
+            });
+            
+            // Sahifa yuklanganda animatsiyalar
+            const elements = document.querySelectorAll('.link-card, .social-icon');
+            elements.forEach((el, index) => {
+                el.style.animationDelay = `${0.1 * index}s`;
+            });
+            
+            // Xush kelibsiz xabari
+            console.log("KENTS Services Havola Sahifasi Yuklandi");
+            
+            // Qo'shimcha: Sahifa ochilgan vaqtni hisoblash
+            const pageLoadTime = new Date();
+            console.log(`Sahifa ochilgan vaqt: ${pageLoadTime.toLocaleTimeString()}`);
+        });
+    </script>
+</body>
+</html>
